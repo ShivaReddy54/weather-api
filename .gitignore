@@ -1,0 +1,14 @@
+# dependencies / build
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# env — never commit real values
+.env
+.env.local
+.env*.local
+
+# misc
+.DS_Store
+npm-debug.log*
