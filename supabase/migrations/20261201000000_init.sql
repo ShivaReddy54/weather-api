@@ -64,3 +64,9 @@ create policy "showings are deletable by anon"  on saved_showings for delete usi
 create policy "cache is readable by anon" on weather_cache for select using (true);
 create policy "cache is writable by anon" on weather_cache for insert with check (true);
 create policy "cache is updatable by anon" on weather_cache for update using (true) with check (true);
+
+-- RLS policies do not grant SQL privileges. Grant anon only the operations
+-- used by the app; row access remains governed by the policies above.
+grant usage on schema public to anon;
+grant select, insert, delete on saved_showings to anon;
+grant select, insert, update on weather_cache to anon;
